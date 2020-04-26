@@ -16,7 +16,7 @@
    újra az "older-downloads"-nál, a megfelelő évet kinyitva, annak a Download gombjával.
 
    Az ad egy listát, ahol a "Build tools"-ból kell a legfrissebbet kikeresned, és letöltened:
-   ![verzióválasztás.png](images/verzióválasztás.png)
+   ![verzió választás](images/verziovalasztas.png)
 
 
 
