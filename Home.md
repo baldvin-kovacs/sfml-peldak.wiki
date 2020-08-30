@@ -2,7 +2,11 @@
 
 ## Installálás Windows-ra
 
-### Installáld a legújabb Visual Studio code-ot ([code.visualstudio.com](http://code.visualstudio.com)).
+### Installáld a legújabb Visual Studio code-ot!
+
+[code.visualstudio.com](http://code.visualstudio.com)
+
+### Installáld az SFML könyvtárat!
 
 Töltsd le és tömörítsd ki az SFML legújabb Visual Studio-s binárisát!
 
