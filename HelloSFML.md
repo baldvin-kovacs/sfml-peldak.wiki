@@ -246,7 +246,7 @@ Készíts egy `be.txt` nevű fájlt, néhány számmal:
 
 ![redirect](HelloSFML-images/redirect.png)
 
-Az előző pontban szereplő egyszerű programot futtatva ennek hatására létrejön a `ki.txt`
+Az előző pontban szereplő egyszerű programot a debuggerrel futtatva ennek hatására létrejön a `ki.txt`
 fájl, a számok kétszereseivel.
 
 
