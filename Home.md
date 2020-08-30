@@ -155,6 +155,14 @@ itt a `\`-eket duplán kell írni, az ábra szerint, azaz például `C:\\prg\\SF
 
 Ha elmentetted, akkor becsukhatod mindkét nyitott tabot.
 
+### Opcionális: állítsd be a Google coding style-t
+
+Ez ízlés kérdése, viszont amit beállítottál, aszerint érdemes a programjaidat formáznod, mert egyébként
+örökké csak harcolsz a beépített formattálóval. A File/Preferences/Settings-ben teheted meg, az alábbi
+ábra szerint. Állítsd be az értéket Google-re:
+
+![coding-style](images/coding-style.png)
+
 ### Próbáld ki!
 
 Kövesd a lépéseket a [HelloSFML] oldalon. Sok sikert!
