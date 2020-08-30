@@ -201,3 +201,54 @@ opció, fontos mindet ismerni és érteni:
   visszatér a hívóhoz.
 
 ![debugging](HelloSFML-images/debugging.png)
+
+#### Standard input-output kézzel
+
+Ha olyan programot írsz, ami használ standard bemenetet, akkor mindenképp, egyébként opcionálisan, futtathatod
+úgy a programodat debuggolás közben is, hogy legyen terminálja. Ehhez a `launch.json`-ban be
+kell állítanod az `"externalConsole": true` opciót:
+
+![external-console](HelloSFML-images/external-console.png)
+
+Próbáld ki az alábbi egyszerű programmal (ehhez az sfml-es változtatások a tasks.json-ban nem is
+kellenek, az alapértelmezett megfelelő):
+
+```C++
+#include <iostream>
+
+int main() {
+    int n;
+    while (std::cin >> n) {
+        std::cout << 2*n << std::endl;
+    }
+}
+```
+
+#### Standard input-output fájlból
+
+Ha azt szeretnéd, hogy a debuggolt program a standard bemenetét fájlból vegye,
+illetve azt fájlba tegye, akkor a `launch.json`-ban Unix-szerű, kacsacsőrös átirányítást
+kell megadnod az "args" mezőben.
+
+Azaz ahhoz, hogy a bemenet egy `be.txt` nevű fájlból jöjjön, az args-ba ezt add:
+`"<", "be.txt"`, ahhoz pedig, hogy a kimenet egy `ki.txt` nevű fájlba menjen,
+ezt: `">", "ki.txt"`.
+
+Készíts egy `be.txt` nevű fájlt, néhány számmal:
+
+```
+2
+6
+9
+```
+
+és állítsd be a `launch.json`-t ilyenre:
+
+![redirect](HelloSFML-images/redirect.png)
+
+Az előző pontban szereplő egyszerű programot futtatva ennek hatására létrejön a `ki.txt`
+fájl, a számok kétszereseivel.
+
+
+
+
