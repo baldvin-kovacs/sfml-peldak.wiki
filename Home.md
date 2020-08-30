@@ -23,16 +23,22 @@ Keresd ki, hogy végül hová is kerültek a DLL-ek:
 
 ![location-of-dlls](images/location-of-dlls.png)
 
-### Az SFML DLL-jeinek a könytárát add hozzá a `PATH`-hoz.
+### Módosítsd a környezeti változókat!
 
 Ehhez a windows menü keresőjében kezdd el
-gépelni, hogy "Edit the system environment", majd katt.
+gépelni, hogy "environment", majd katt az "Edit the system environment variables"
+nevű programra:
 
 ![run-edit-the-system-environment](images/run-edit-the-system-environment.png)
 
 És igen, és tényleg akarjuk, katt megint:
 
 ![really-edit](images/really-edit.png)
+
+Két dolgot kell itt csinálnod, az egyik a `PATH` módosítása, a másik egy új `SFML_PATH`
+létrehozása.
+
+#### Add hozzá az SFML DLL-jeinek a könytárát a `PATH`-hoz!
 
 Válaszd kia `Path` változót. Ha rendszergazdaként mindenkinek installálod a gépen, akkor alul,
 ha sima userként csak magadnak, akkor alul, majd katt a megfelelő Edit gombra:
@@ -42,6 +48,54 @@ ha sima userként csak magadnak, akkor alul, majd katt a megfelelő Edit gombra:
 Add hozzá a listához a könyvtárat, amiben az SFML DLL-jei vannak.
 
 ![add-bin-path](images/add-bin-path.png)
+
+Ha nem először installálod a gépen, akkor nézd meg hogy a másik dobozkában milyen `PATH` van.
+A `PATH` egy speciális változó, a két dobozkában levő listákat a gép összefűzi, előbb a
+rendszerszintű értékeket, majd a user-szintű értékeket veszi figyelembe. Azaz ha userként
+csináltad, de már rendszerszinten van egy SFML "bin" könyvtár megadva, akkor előbb abban
+keres majd a program. Ez akkor fontos, ha több SFML változat is van a gépeden.
+
+Az eredményt úgy tudod leellenőrizni, hogy indítasz egy új Powershell-t a Windows
+menüből (az "új" azért fontos, mert induláskor olvassa be a környezeti változókat),
+és kiadod a `$env:path.split(";")` parancsot:
+
+![verify-path](images/verify-path.png)
+
+#### Hozz létre egy `SFML_PATH`nevű környezeti változót!
+
+Hozd elő az "Environment variables" ablakot, ahol az előbb az "Edit" gombot használtad a `PATH`-hoz!
+
+Az `SFML_PATH` értékét a mi példánkban `C:\prg\SFML\SFML-2.5.1`-re kell állítani, azaz arra a könyvtárra,
+amin belül az SFML `include`, `bin` és `lib` könyvtárai vannak.
+
+Ha nincs még `SFML_PATH` változó, akkor hozz létre egyet:
+
+![new-environment-variable](images/new-environment-variable.png)
+
+...a megfelelő értékkel:
+
+![sfml-path](images/sfml-path.png)
+
+A `PATH` változó esetén láttuk, hogy a user és a rendszer szintű értékek egymáshoz adódnak,
+és a rendszer szintű értékek lesznek nagyobb prioritásúak. Ez a `PATH` változó egy
+speciális viselkedése. Más változók eseték, mint például az általunk készített `SFML_PATH`,
+a user szintű érték, ha van, akkor felülírja a rendszer szintű értéket.
+
+Ha rendszergazdaként minden usernek megadtad az `SFML_PATH` értékét (azaz az alsó dobozkát
+használtad), akkor ellenőrizd le, hogy a felső dobozkában milyen érték van, és korrigáld, ha
+kell. (A korrekció lehet az, hogy felülről kitörlöd, hiszen alul már úgyis megadtad.)
+
+#### Opcionális: indítsd újra a gépet.
+
+A programok általában az indulásukkor eltárolják a környezeti változók értékét, ezért a
+módosítások csak akkor lépnek érvényben, ha az adott program újraindul. Néha nem könnyű tudni,
+hogy mikor indult egy program, mert előfordul, hogy fut a háttérben, csak nincsenek ablakai,
+és amikor az ember azt hiszi, hogy indított belőle egy újat, akkor csak a háttérben futó
+program egy új ablakot nyitott, de még a régi környezeti változókkal.
+
+A legegyszerűbb, ha a környezeti változók módosítása után újraindítod a gépet, de nem
+kötelező, ha oda tudsz figyelni arra, hogy minden olyan program újra legyen indítva, amelyiknek
+szüksége van az új értékekre.
 
 ### Installáld a Visual Studio Code-ot!
 
@@ -101,8 +155,6 @@ itt a `\`-eket duplán kell írni, az ábra szerint, azaz például `C:\\prg\\SF
 
 Ha elmentetted, akkor becsukhatod mindkét nyitott tabot.
 
+### Próbáld ki!
 
-
-
-
-   
+Kövesd a lépéseket a [Kipróbálás](Kiprobalas) oldalon. Sok sikert!
