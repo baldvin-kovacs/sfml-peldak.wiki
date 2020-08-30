@@ -165,4 +165,4 @@ Ez ízlés kérdése, viszont amit beállítottál, aszerint érdemes a programj
 
 ### Próbáld ki!
 
-Kövesd a lépéseket a HelloSFML oldalon. Sok sikert!
+Kövesd a lépéseket a [HelloSFML](HelloSFML) oldalon. Sok sikert!
