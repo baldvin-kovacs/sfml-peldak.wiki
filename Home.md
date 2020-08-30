@@ -157,4 +157,4 @@ Ha elmentetted, akkor becsukhatod mindkét nyitott tabot.
 
 ### Próbáld ki!
 
-Kövesd a lépéseket a [Kipróbálás](Kiprobalas) oldalon. Sok sikert!
+Kövesd a lépéseket a [HelloSFML] oldalon. Sok sikert!
